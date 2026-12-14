@@ -116,9 +116,9 @@ button { font: inherit; color: inherit; }
 .tool span { font-size: 12px; line-height: 1.35; color: var(--mute); padding: 0 6px; }
 
 /* ===== Lightbox ===== */
-.lightbox { padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 92vh; opacity: 0; transform: scale(0.98); transition: opacity 0.3s ease, transform 0.3s var(--ease), overlay 0.3s allow-discrete, display 0.3s allow-discrete; }
-.lightbox[open] { opacity: 1; transform: none; }
-@starting-style { .lightbox[open] { opacity: 0; transform: scale(0.98); } }
+.lightbox { padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 92vh; overflow: visible; opacity: 0; transition: opacity 0.3s ease, overlay 0.3s allow-discrete, display 0.3s allow-discrete; }
+.lightbox[open] { opacity: 1; }
+@starting-style { .lightbox[open] { opacity: 0; } .lightbox[open] img, .lightbox[open] video { transform: scale(0.98); } }
 .lightbox::backdrop { background: rgba(20, 20, 20, 0.8); backdrop-filter: blur(6px); }
 .lightbox img { max-width: 94vw; max-height: 92vh; border-radius: 14px; }
 .lightbox__close { position: fixed; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; font-size: 24px; cursor: pointer; }
@@ -195,3 +195,5 @@ button { font: inherit; color: inherit; }
 .gallery .solo { grid-column: 1 / -1; justify-self: center; width: calc(50% - 4px); }
 /* lightbox: picture fills the screen the same way for every image */
 .lightbox img, .lightbox video { height: auto; max-width: none; max-height: none; object-fit: contain; }
+/* the dialog itself never transforms, so the fixed close button stays put; only the picture scales in */
+.lightbox img, .lightbox video { transition: transform 0.3s var(--ease); }
