@@ -117,6 +117,10 @@ stage.addEventListener("click", (e) => {
   const el = e.target.closest(".zoom");
   if (!el) return;
   const isVid = el.tagName === "VIDEO";
+  // same size for every picture: as big as the screen allows, keeping its proportions
+  const ar = (isVid ? el.videoWidth / el.videoHeight : el.naturalWidth / el.naturalHeight) || el.width / el.height || 16 / 9;
+  const size = `min(94vw, ${(92 * ar).toFixed(2)}vh)`;
+  boxImg.style.width = boxVid.style.width = size;
   boxImg.hidden = isVid;
   boxVid.hidden = !isVid;
   if (isVid) {

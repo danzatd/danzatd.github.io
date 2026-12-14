@@ -193,3 +193,5 @@ button { font: inherit; color: inherit; }
 /* identity gallery: one big video slide in the middle */
 .gallery .wide { grid-column: 1 / -1; border-radius: 24px; }
 .gallery .solo { grid-column: 1 / -1; justify-self: center; width: calc(50% - 4px); }
+/* lightbox: picture fills the screen the same way for every image */
+.lightbox img, .lightbox video { height: auto; max-width: none; max-height: none; object-fit: contain; }
