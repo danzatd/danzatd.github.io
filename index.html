@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Данияр Тапенбаев — Head of Design</title>
+  <meta name="claude:search" content="Портфолио дизайнера уровня Head of Design: карточка с фото и приветствием, слева меню кейсов, справа плавно открывается выбранный кейс. Светлая тема, белые карточки, жёлтые плашки с главными цифрами. Похоже на одностраничное резюме или сайт-портфолио с вкладками.">
+  <meta name="description" content="Данияр Тапенбаев, Head of Design. В Unico Play собрал дизайн-команду с нуля, задал визуальный вектор бренда и платформы и автоматизировал рутину с помощью нейросетей.">
+  <meta property="og:title" content="Данияр Тапенбаев — Head of Design">
+  <meta property="og:description" content="Кейсы: айдентика, рейтинг, регистрация, платёжка, блок «Похожее», инструменты для контента.">
+  <meta property="og:image" content="https://daniyar.design/assets/avatar.png">
+  <meta property="og:url" content="https://daniyar.design/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Montserrat:wght@700&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero card">
+      <img class="hero__avatar" src="assets/avatar.png" width="112" height="138" alt="Данияр Тапенбаев">
+      <div class="hero__text">
+        <h1>Привет!<br>Я Данияр, Head of Design</h1>
+        <p>В Unico Play собрал дизайн-команду с нуля, задал визуальный вектор бренда и платформы и автоматизировал рутину с помощью нейросетей.</p>
+        <p class="hero__links"><a href="https://t.me/danzatd" target="_blank" rel="noopener">Telegram @danzatd</a><a href="tel:+77058889030">+7 705 888 9030</a></p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="menu card" role="tablist" aria-label="Кейсы" aria-orientation="vertical">
+        <span class="menu__pill" aria-hidden="true"></span>
+        <button class="menu__item" role="tab" id="tab-identity" data-case="identity" aria-controls="stage">Айдентика</button>
+        <button class="menu__item" role="tab" id="tab-rating" data-case="rating" aria-controls="stage">Рейтинг</button>
+        <button class="menu__item" role="tab" id="tab-signup" data-case="signup" aria-controls="stage">Вход и рега</button>
+        <button class="menu__item" role="tab" id="tab-payment" data-case="payment" aria-controls="stage">Платёжка</button>
+        <button class="menu__item" role="tab" id="tab-similar" data-case="similar" aria-controls="stage">Блок «Похожее»</button>
+        <button class="menu__item" role="tab" id="tab-tools" data-case="tools" aria-controls="stage">Инструменты</button>
+      </nav>
+
+      <section class="stage card" id="stage" role="tabpanel" aria-live="polite">
+        <div class="stage__inner"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== Cases: each one is rendered (and its images loaded) only when its tab is opened ===== -->
+
+  <template id="case-identity">
+    <div class="case">
+      <div class="pad">
+        <h2 class="t-title">Вижен бренда и платформы</h2>
+        <p class="p">Основа для редизайна Unico Play: айдентика, UI-концепция Mirage и design code. Команда получила чёткое понимание, куда мы движемся, какой визуал строим и как с ним работать.</p>
+      </div>
+      <div class="gallery">
+        <img class="zoom" src="assets/v3/gal-1.png" alt="Вижен бренда: слайд 1" width="588" height="330" loading="lazy">
+        <img class="zoom" src="assets/v3/gal-2.png" alt="Вижен бренда: слайд 2" width="588" height="330" loading="lazy">
+        <img class="zoom" src="assets/v3/gal-3.png" alt="Вижен бренда: слайд 3" width="588" height="330" loading="lazy">
+        <img class="zoom" src="assets/v3/gal-4.png" alt="Вижен бренда: слайд 4" width="588" height="330" loading="lazy">
+        <video class="zoom wide" src="assets/v3/glass.mp4" poster="assets/v3/gal-6.png" width="1280" height="720" autoplay muted loop playsinline preload="auto" aria-label="Glassmorphism: плеер Mirage в движении"></video>
+        <img class="zoom" src="assets/v3/gal-5.png" alt="Вижен бренда: слайд 5" width="588" height="330" loading="lazy">
+        <img class="zoom" src="assets/v3/gal-7.png" alt="Вижен бренда: слайд 7" width="588" height="330" loading="lazy">
+        <img class="zoom solo" src="assets/v3/gal-8.png" alt="Вижен бренда: слайд 8" width="588" height="330" loading="lazy">
+      </div>
+      <div class="scale" aria-label="Знак на разных размерах">
+        <div class="scale__row s1"><img src="assets/v3/logo-1.png" alt="Знак, крупно" width="264" height="148" loading="lazy"><img src="assets/v3/logo-2.png" alt="" width="268" height="152" loading="lazy"><img src="assets/v3/logo-3.png" alt="" width="272" height="152" loading="lazy"></div>
+        <div class="scale__row s2"><img src="assets/v3/logo-1.png" alt="Знак, средне" width="264" height="148" loading="lazy"><img src="assets/v3/logo-2.png" alt="" width="268" height="152" loading="lazy"><img src="assets/v3/logo-3.png" alt="" width="272" height="152" loading="lazy"></div>
+        <div class="scale__row s3"><img src="assets/v3/logo-1.png" alt="Знак, мелко" width="264" height="148" loading="lazy"><img src="assets/v3/logo-2.png" alt="" width="268" height="152" loading="lazy"><img src="assets/v3/logo-3.png" alt="" width="272" height="152" loading="lazy"></div>
+      </div>
+      <a class="banner banner--link" href="https://www.figma.com/proto/OthGk7GuVpYRY4qIHhqEQ0/%D0%9F%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE--Copy---Copy-?node-id=5-5596&amp;viewport=119%2C-191%2C0.08&amp;t=OIbDBZmeKWONAWZD-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=5%3A5622&amp;show-proto-sidebar=1&amp;page-id=5%3A2" target="_blank" rel="noopener">Полный кейс тут</a>
+      <div class="pad">
+        <h3 class="t-sub">Результат</h3>
+        <p class="p p--mute">Первым флоу на новом визуальном языке стала регистрация. Внедряли итеративно, целиком раскатить не успели: платформу купила компания Freedom.</p>
+      </div>
+    </div>
+  </template>
+
+  <template id="case-rating">
+    <div class="case">
+      <img class="zoom strip" src="assets/cases/rating-line.png" alt="Линейка с рейтингом на главной" width="1248" height="229" loading="lazy">
+      <div class="pad">
+        <p class="p">Проверили, влияет ли рейтинг тайтла в линейке на главной — вместо бейджей «Премьера», «Весь сезон», «Скоро» — на CTR линейки на разных платформах.</p>
+      </div>
+      <div class="minis">
+        <div class="mini"><b>×2 CTR на Web</b><span>Линейка с рейтингом кликается в 2 раза чаще соседних линеек.</span></div>
+        <div class="mini"><b>+1–2% на TV</b><span>Умеренный, но заметный рост CTR линейки.</span></div>
+        <div class="mini mini--wide"><b>×10</b><span>линейка с высоким рейтингом против детского контента на Web</span></div>
+      </div>
+      <div class="chart">
+        <div class="chart__head"><b>CTR линейки с рейтингом по платформам</b></div>
+        <div class="row"><b>Mobile</b><span class="track"><i style="--w:27%"></i></span><em>без изменений</em></div>
+        <div class="row"><b>TV</b><span class="track"><i style="--w:27%"></i><i class="tick"></i></span><em>+1–2%</em></div>
+        <div class="row"><b>Web</b><span class="track"><i class="y" style="--w:49.5%"></i><i class="y" style="--w:49.5%"></i></span><em class="g">×2</em></div>
+      </div>
+      <div class="pad">
+        <h3 class="t-sub">Результат</h3>
+        <p class="p p--mute">Линейка с высоким рейтингом в 2 раза сильнее нишевого корейского кино и в 10 раз — детского контента. На мобиле эффекта нет — тестируем новые форматы отображения рейтинга.</p>
+      </div>
+    </div>
+  </template>
+
+  <template id="case-signup">
+    <div class="case">
+      <div class="pad">
+        <h2 class="t-title">Проблема</h2>
+        <p class="p">Пользователи из других стран сталкивались с ошибкой ввода номера при регистрации. При этом вход по почте работал вторым приоритетом — основным каналом был телефон.</p>
+      </div>
+      <div class="screens">
+        <figure><img class="zoom phone" src="assets/cases/reg-1.png" alt="Было: выбор между телефоном и почтой" width="375" height="820" loading="lazy"><figcaption><b>Было</b>телефон и почта на равных</figcaption></figure>
+        <figure><img class="zoom phone" src="assets/cases/reg-2.png" alt="Стало: вход по номеру с флагом и маской кода" width="375" height="820" loading="lazy"><figcaption><b>Стало</b>вход по номеру, флаг и маска кода</figcaption></figure>
+        <figure><img class="zoom phone" src="assets/cases/reg-3.png" alt="Выбор страны из списка" width="375" height="820" loading="lazy"><figcaption><b>Выбор страны</b>код подставляется сам</figcaption></figure>
+      </div>
+      <div class="pad">
+        <h3 class="t-sub">Что сделали</h3>
+        <p class="p p--mute">Мультивыбор стран с маской кода, вход по телефону — основной, почта и соцсети — альтернатива, подтверждение по OTP.</p>
+      </div>
+      <div class="banner"><b>−20<small>тыс.</small></b><span>Сократили количество ошибок при регистрации из-за неверно введённого номера</span></div>
+    </div>
+  </template>
+
+  <template id="case-payment">
+    <div class="case">
+      <div class="pad">
+        <h2 class="t-title">Проблема</h2>
+        <p class="p">Анализ ошибок и UX-неудобств при оформлении триала показал, где люди спотыкаются на оплате. Собрали шесть доработок с минимальным эффортом — до полного редизайна.</p>
+      </div>
+      <div class="screens screens--single">
+        <img class="zoom" src="assets/cases/payment-before-after.png" alt="Платёжная страница до и после правок" width="524" height="490" loading="lazy">
+      </div>
+      <div class="minis">
+        <div class="mini"><b>+49 триалов</b><span>дополнительно за время теста</span></div>
+        <div class="mini"><b>100%</b><span>пользователей получили изменения</span></div>
+        <div class="mini mini--wide"><b>6 правок</b><span>понятные ошибки карты, подсказка про лимиты, без промокода и лишних логотипов</span></div>
+        <div class="banner"><b>+2,3<small>%</small></b><span>Рост конверсии в триал: 19,68% → 20,13% без ухудшений — раскатили на всех</span></div>
+      </div>
+      <div class="pad">
+        <p class="p p--mute p--small">Рост статистически не значим (p = 0,369), но и ухудшений нет — правки снижают трение, поэтому раскатили до большого редизайна.</p>
+      </div>
+    </div>
+  </template>
+
+  <template id="case-similar">
+    <div class="case">
+      <div class="pad">
+        <h2 class="t-title">Проблема</h2>
+        <p class="p">На мобиле каст с актёрами занимал почти весь экран, и блок «Похожее» уезжал вниз: рекомендаций не видели и уходили из карточки. Запустили автоподборку похожего для каждого тайтла.</p>
+      </div>
+      <div class="similar">
+        <div class="similar__phones">
+          <img class="zoom old" src="assets/v3/sim-old.png" alt="Было: каст занимал экран, «Похожее» уезжало вниз" width="565" height="1226" loading="lazy">
+          <img class="zoom new" src="assets/v3/sim-card.png" alt="Стало: «Похожее» и актёры сразу под описанием" width="590" height="1226" loading="lazy">
+        </div>
+        <img class="zoom similar__player" src="assets/v3/sim-player.png" alt="Плеер: «Смотреть далее» после титров" width="1164" height="522" loading="lazy">
+      </div>
+      <div class="minis">
+        <div class="mini"><b>4%</b><span>средняя конверсия переходов из блока</span></div>
+        <div class="mini"><b>≈3,7%</b><span>конверсия на 1-й позиции — стабильно</span></div>
+      </div>
+      <div class="banner"><b>×73</b><span>Максимальный рост просмотров рекомендованного тайтла</span></div>
+      <div class="pad">
+        <h3 class="t-sub">Результат</h3>
+        <p class="p p--mute">Первая позиция решает. Пользователи кликают сами, не дожидаясь автоплея, а без post-roll блок работает как автоплей.</p>
+      </div>
+    </div>
+  </template>
+
+  <template id="case-tools">
+    <div class="case">
+      <div class="pad">
+        <h2 class="t-title">Инструменты для контента</h2>
+        <p class="p">Автоматизировали работу технического дизайнера: редакция сама собирает офферы, сторис и баннеры по шаблонам дизайн-кода.</p>
+      </div>
+      <div class="tools">
+        <a class="tool" href="https://giga-tariff.vercel.app" target="_blank" rel="noopener"><img src="assets/tools/giga-tariff.jpg" alt="Интерфейс Giga Tariff" width="800" height="794" loading="lazy"><b>Giga Tariff ↗</b><span>Тарифные офферы на RU, KZ и EN — сразу 10 форматов в PNG</span></a>
+        <a class="tool" href="https://stories-designer.netlify.app" target="_blank" rel="noopener"><img src="assets/tools/stories.jpg" alt="Интерфейс Stories Generator" width="800" height="794" loading="lazy"><b>Stories ↗</b><span>Сторис и обложки reels из постера, пачкой в ZIP</span></a>
+        <a class="tool" href="https://stories-designer.netlify.app/ads" target="_blank" rel="noopener"><img src="assets/tools/ads.jpg" alt="Интерфейс Ads Banner Generator" width="800" height="794" loading="lazy"><b>Ads Banners ↗</b><span>5 размеров, web и app, kaz и rus — одним ZIP</span></a>
+      </div>
+      <div class="minis">
+        <div class="mini"><b>в 24 раза</b><span>быстрее подготовка контента</span></div>
+        <div class="mini"><b>≈19 ч</b><span>в рабочую неделю освободили</span></div>
+      </div>
+      <div class="banner"><b>10<small>мин</small></b><span>вместо 4 часов в день на адаптивы — дизайн-код остаётся единым</span></div>
+    </div>
+  </template>
+
+  <dialog class="lightbox" aria-label="Просмотр изображения">
+    <button class="lightbox__close" aria-label="Закрыть">×</button>
+    <img alt="">
+    <video muted loop playsinline controls hidden></video>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
