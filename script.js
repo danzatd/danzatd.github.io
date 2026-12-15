@@ -107,7 +107,15 @@ open(items.some((b) => b.dataset.case === fromHash()) ? fromHash() : "identity",
 window.addEventListener("hashchange", () => { if (fromHash()) open(fromHash(), { push: false }); });
 const realign = () => { const b = items.find((x) => x.dataset.case === current); if (b) movePill(b, true); };
 window.addEventListener("resize", realign);
-if (document.fonts) document.fonts.ready.then(realign);
+// Fonts: keep the skeletons up until the real fonts are in, so the text does not jump
+const fontsIn = document.fonts
+  ? Promise.all(["700 24px Montserrat", "400 16px Onest", "600 16px Onest", "400 16px Inter"].map((f) => document.fonts.load(f, "Аа"))).then(() => document.fonts.ready)
+  : Promise.resolve();
+Promise.race([fontsIn, new Promise((r) => setTimeout(r, 3000))]).finally(() => {
+  document.documentElement.classList.replace("is-loading", "fonts-in");
+  realign();
+});
+watchImages(document.querySelector(".hero"));
 
 // ===== Lightbox =====
 const box = document.querySelector(".lightbox");

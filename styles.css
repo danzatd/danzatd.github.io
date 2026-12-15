@@ -197,3 +197,22 @@ button { font: inherit; color: inherit; }
 .lightbox img, .lightbox video { height: auto; max-width: none; max-height: none; object-fit: contain; }
 /* the dialog itself never transforms, so the fixed close button stays put; only the picture scales in */
 .lightbox img, .lightbox video { transition: transform 0.3s var(--ease); }
+
+/* ===== Skeletons: text and pictures wait as shimmering placeholders until fonts and images are in ===== */
+:root { --sk: linear-gradient(90deg, rgba(20, 20, 40, 0.07) 25%, rgba(20, 20, 40, 0.03) 50%, rgba(20, 20, 40, 0.07) 75%); }
+@keyframes sk { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes sk-in { from { opacity: 0; } to { opacity: 1; } }
+html.is-loading :is(h1, h2, h3, p, figcaption, .menu__item, .mini b, .mini span, .banner b, .banner span, .tool b, .tool span, .chart__head b, .row b, .row em, .banner--link) {
+  color: transparent !important; background-image: var(--sk) !important; background-size: 200% 100% !important;
+  animation: sk 1.2s linear infinite; border-radius: 10px;
+}
+html.is-loading :is(.hero__links a, .row b, .row em) { color: transparent !important; border-color: transparent !important; }
+html.is-loading .menu__item { opacity: 0.5; }
+html.is-loading .banner--link { background-color: var(--yellow); }
+html.fonts-in :is(.hero h1, .hero p, .stage h2, .stage h3, .stage p) { animation: sk-in 0.35s ease; }
+/* pictures: shimmer until loaded, then fade in */
+.case img { opacity: 1; transition: none; }
+html .case img:not(.is-loaded), .hero__avatar:not(.is-loaded) { color: transparent; background-image: var(--sk); background-size: 200% 100%; animation: sk 1.2s linear infinite; }
+.hero__avatar:not(.is-loaded) { border-radius: 28px; }
+.case img.is-loaded, .hero__avatar.is-loaded { animation: sk-in 0.4s ease both; }
+@media (prefers-reduced-motion: reduce) { html *, html *::before { animation: none !important; } }
